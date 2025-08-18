@@ -3,7 +3,7 @@
 	"description": "https://github.com/mui/material-ui/blob/v7.3.1/docs/data/material/templates/blog/Blog.jsx",
 	"type": "module",
 	"scripts": {
-		"dev": "vite",
+		"dev": "vite --host 0.0.0.0",
 		"build": "vite build",
 		"preview": "vite preview"
 	},
@@ -22,6 +22,6 @@
 		"@types/react": "latest",
 		"@types/react-dom": "latest",
 		"@vitejs/plugin-react": "latest",
-		"vite": "latest"
+		"vite": "4.5.3"
 	}
 }
