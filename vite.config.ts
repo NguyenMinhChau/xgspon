@@ -7,7 +7,7 @@ export default defineConfig({
 	plugins: [react(), tailwindcss()],
 	base: '/', // Đảm bảo base là '/' cho SPA
 	build: {
-		sourcemap: false,
+		// sourcemap: false,
 		outDir: 'dist', // Thư mục đầu ra mặc định của Vite
 	},
 	server: {

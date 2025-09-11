@@ -2,6 +2,7 @@ import { StyledEngineProvider } from '@mui/material/styles';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom/client';
 import { BrowserRouter, useRoutes } from 'react-router-dom';
+import './style.css';
 
 import Films from './films';
 import Games from './games';
