@@ -9,11 +9,8 @@ import film6dot63gb from '../assets/images/films_item6.63GB.png';
 import film6dot83gb from '../assets/images/films_item6.83GB.png';
 import film6dot85gb from '../assets/images/films_item6.85GB.png';
 import film6dot94gb from '../assets/images/films_item6.94GB.png';
-import film7dot09gb from '../assets/images/films_item7.09GB.png';
-import film7dot13gb from '../assets/images/films_item7.13GB.png';
 import film7dot1gb from '../assets/images/films_item7.1GB.png';
 import film7dot23gb from '../assets/images/films_item7.23GB.png';
-import film7dot32gb from '../assets/images/films_item7.32GB.png';
 import h1Films from '../assets/images/h1_films.png';
 import RenderList from '../components/RenderList';
 import Wrapped from '../Wrapped';
@@ -28,10 +25,13 @@ export default function Films() {
 	};
 
 	const DATA_IMG = [
-		film7dot13gb,
+		// film7dot13gb,
+		film6dot94gb,
 		film6dot83gb,
-		film7dot09gb,
-		film7dot32gb,
+		// film7dot09gb,
+		// film7dot32gb,
+		film6dot94gb,
+		film6dot94gb,
 		film7dot1gb,
 		film6dot85gb,
 		film6dot63gb,
@@ -42,11 +42,14 @@ export default function Films() {
 
 	const cardData = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]?.map((item, index) => {
 		const indexFilms = `${index + 1}`; // Bắt đầu từ 1
+		const indexFilmsDown = [1, 3, 4]?.includes(index + 1)
+			? '10'
+			: `${index + 1}`; // Bắt đầu từ 1
 		return {
 			h1Text: `Tập ${indexFilms}.mkv`,
 			img: DATA_IMG[index],
 			imgBtnDownload: btnDownload,
-			pathDownload: `phim4k/tap${indexFilms}.mkv`,
+			pathDownload: `phim4k/tap${indexFilmsDown}.mkv`,
 		};
 	});
 
