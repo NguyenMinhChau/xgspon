@@ -22,11 +22,13 @@ export default function Games() {
 			img: games03,
 			imgBtnDownload: btnDownload,
 			pathDownload: 'games/war-thunder',
+			pathDownloadCustom: 'http://203.113.186.34/DL/40GB.rar',
 		},
 		{
 			img: games05,
 			imgBtnDownload: btnDownload,
 			pathDownload: 'games/x-plane-11',
+			pathDownloadCustom: 'http://203.113.186.34/DL/10GB.rar',
 		},
 		// {
 		// 	img: games01,

@@ -82,9 +82,9 @@ export default function RenderList({
 		setProgress(0);
 	};
 
-	const downloadFile = async (pathDownload) => {
+	const downloadFile = async (pathDownload, pathDownloadCustom) => {
 		const host_ip = import.meta.env.VITE_IP_V4;
-		const downloadUrl = `${host_ip}/${pathDownload}`;
+		const downloadUrl = pathDownloadCustom || `${host_ip}/${pathDownload}`;
 
 		// Kích hoạt download
 		window.open(downloadUrl, '_self');
@@ -149,6 +149,7 @@ export default function RenderList({
 						imgBtnDownload,
 						alt,
 						pathDownload,
+						pathDownloadCustom,
 					} = item;
 					return (
 						<Grid key={index} size={{ xs: 12, md: mdColsGird }}>
@@ -199,8 +200,8 @@ export default function RenderList({
 										alt={alt ? `${alt} Download Button` : 'Download Button'}
 										onClick={(e) => {
 											e.stopPropagation();
-											if (pathDownload) {
-												downloadFile(pathDownload);
+											if (pathDownload || pathDownloadCustom) {
+												downloadFile(pathDownload, pathDownloadCustom);
 											}
 										}}
 									/>
