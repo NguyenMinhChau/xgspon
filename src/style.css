@@ -4,4 +4,6 @@ html,
 body {
 	overflow-x: clip;
 	scroll-behavior: smooth;
+	background-color: #020817;
+	min-height: 100%;
 }

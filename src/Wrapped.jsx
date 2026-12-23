@@ -6,7 +6,7 @@ export default function Wrapped({ children, backgroundImage, styleDiv, ...props 
 	return (
 		<AppTheme {...props}>
 			<div
-				className="relative min-h-screen w-full flex flex-col"
+				className="relative isolate min-h-dvh w-full flex flex-col bg-[#020817] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
 				style={styleDiv}
 			>
 				<CssBaseline enableColorScheme />
@@ -14,7 +14,7 @@ export default function Wrapped({ children, backgroundImage, styleDiv, ...props 
 				{backgroundImage && (
 					<div
 						aria-hidden="true"
-						className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat pointer-events-none"
+						className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat pointer-events-none"
 						style={{ backgroundImage: `url(${backgroundImage})` }}
 					/>
 				)}
@@ -23,6 +23,8 @@ export default function Wrapped({ children, backgroundImage, styleDiv, ...props 
 					maxWidth="lg"
 					component="main"
 					sx={{
+						position: 'relative',
+						zIndex: 1,
 						display: 'flex',
 						flexDirection: 'column',
 						flex: 1,
