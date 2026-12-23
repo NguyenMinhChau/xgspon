@@ -9,45 +9,44 @@ import h1Home from '../assets/images/h1_home.png';
 import RenderList from '../components/RenderList';
 import Wrapped from '../Wrapped';
 
-const cardData = [
+const CARD_DATA = [
 	{
 		img: cardFilms4k,
 		imgHover: cardFilms4kHover,
 		path: '/films',
+		alt: 'Phim 4K',
 	},
 	{
 		img: cardGames,
 		imgHover: cardGamesHover,
 		path: '/games',
+		alt: 'Games',
 	},
 	{
 		img: cardSystem,
 		imgHover: cardSystemHover,
 		path: '/operating-systems',
+		alt: 'Hệ điều hành',
 	},
 ];
 
+const HOME_GRID_SIZE = { xs: 12, sm: 4 };
+
 export default function Home() {
 	return (
-		<Wrapped
-			styleDiv={{
-				backgroundImage: `url(${bgHome})`,
-				backgroundSize: 'cover',
-				backgroundPosition: 'center',
-				backgroundRepeat: 'no-repeat',
-				backgroundAttachment: 'fixed',
-			}}
-		>
-			<div className="py-3 flex flex-col">
-				<div className="w-[min(500px,90vw)] h-auto mb-8">
+		<Wrapped backgroundImage={bgHome}>
+			<div className="py-2 flex flex-col">
+				<div className="w-[min(480px,90vw)] h-auto mb-6 sm:mb-8">
 					<img
 						src={h1Home}
 						className="w-full h-auto object-contain"
-						loading="lazy"
-						alt="IMG"
+						decoding="async"
+						alt="Lead The Speed"
 					/>
 				</div>
-				<RenderList columns={5} mdColsGird={1} data={cardData} />
+				<div className="w-full md:w-[75%] lg:w-[65%]">
+					<RenderList data={CARD_DATA} gridSize={HOME_GRID_SIZE} />
+				</div>
 			</div>
 		</Wrapped>
 	);

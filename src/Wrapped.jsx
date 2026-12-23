@@ -1,38 +1,23 @@
 import Container from '@mui/material/Container';
 import CssBaseline from '@mui/material/CssBaseline';
-import { useNavigate } from 'react-router-dom';
 import AppTheme from './theme/AppTheme';
 
-export default function Wrapped({ children, styleDiv, ...props }) {
-	const navigate = useNavigate();
+export default function Wrapped({ children, backgroundImage, styleDiv, ...props }) {
 	return (
 		<AppTheme {...props}>
 			<div
-				style={{
-					// backgroundImage: `url(${bgHome})`,
-					// backgroundSize: 'cover',
-					// backgroundPosition: 'center',
-					// backgroundRepeat: 'no-repeat',
-					minHeight: '100vh', // Đảm bảo div bao phủ toàn bộ chiều cao viewport
-					padding: 'clamp(20px, 5vw, 40px) clamp(20px, 5vw, 60px)', // Responsive padding
-					...(styleDiv || {}),
-				}}
+				className="relative min-h-screen w-full flex flex-col"
+				style={styleDiv}
 			>
 				<CssBaseline enableColorScheme />
 
-				<div
-					className="w-[min(300px,90vw)] h-[0px] cursor-pointer"
-					// onClick={() => {
-					// 	navigate('/');
-					// }}
-				>
-					{/* <img
-						src={logoFPTLeadTheSpeed}
-						className="w-full h-auto object-contain"
-						loading="lazy"
-						alt="IMG"
-					/> */}
-				</div>
+				{backgroundImage && (
+					<div
+						aria-hidden="true"
+						className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat pointer-events-none"
+						style={{ backgroundImage: `url(${backgroundImage})` }}
+					/>
+				)}
 
 				<Container
 					maxWidth="lg"
@@ -40,15 +25,14 @@ export default function Wrapped({ children, styleDiv, ...props }) {
 					sx={{
 						display: 'flex',
 						flexDirection: 'column',
-						padding: { xs: '24px 0 !important', md: '48px 0 !important' }, // Responsive padding
-						gap: { xs: 2, md: 4 }, // Responsive gap
-						minHeight: { md: 'calc(100vh - 200px)' },
-						margin: '0!important',
+						flex: 1,
+						px: { xs: 2, sm: 3, md: 5, lg: 6 },
+						py: { xs: 3, sm: 4, md: 6 },
+						gap: { xs: 2, md: 4 },
 					}}
 				>
 					{children}
 				</Container>
-				{/* <Footer /> */}
 			</div>
 		</AppTheme>
 	);
