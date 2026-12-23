@@ -39,7 +39,7 @@ const CARD_DATA = DATA_IMG.map((img, index) => {
 	};
 });
 
-const FILMS_GRID_SIZE = { xs: 12, sm: 6, md: 4, lg: 3 };
+const FILMS_GRID_SIZE = { xs: 6, sm: 4, md: 4, lg: 3 };
 
 export default function Films() {
 	return (

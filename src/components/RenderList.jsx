@@ -1,32 +1,8 @@
 import Alert from '@mui/material/Alert';
-import Card from '@mui/material/Card';
 import Grid from '@mui/material/Grid';
 import Snackbar from '@mui/material/Snackbar';
-import { styled } from '@mui/material/styles';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
-const StyledCard = styled(Card)({
-	display: 'flex',
-	flexDirection: 'column',
-	padding: 0,
-	height: '100%',
-	backgroundColor: 'transparent',
-	border: 'none',
-	boxShadow: 'none',
-	position: 'relative',
-	overflow: 'visible',
-	transition: 'transform 0.25s ease',
-	'&:hover': {
-		cursor: 'pointer',
-		transform: 'scale(1.015)',
-	},
-	'&:focus-visible': {
-		outline: '3px solid hsla(210, 98%, 58%, 0.85)',
-		outlineOffset: '4px',
-		borderRadius: '12px',
-	},
-});
 
 const CardItem = memo(function CardItem({ item, gridSize, onNavigate, onDownload }) {
 	const {
@@ -69,8 +45,7 @@ const CardItem = memo(function CardItem({ item, gridSize, onNavigate, onDownload
 
 	return (
 		<Grid size={gridSize}>
-			<StyledCard
-				variant="outlined"
+			<div
 				onMouseEnter={() => setIsHovered(true)}
 				onMouseLeave={() => setIsHovered(false)}
 				onFocus={() => setIsHovered(true)}
@@ -80,9 +55,12 @@ const CardItem = memo(function CardItem({ item, gridSize, onNavigate, onDownload
 				tabIndex={0}
 				role={isInteractive ? 'link' : 'article'}
 				aria-label={h1Text || alt || 'Thẻ nội dung'}
+				className={`relative w-full transition-transform duration-200 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-sky-400 focus-visible:outline-offset-4 rounded-xl ${
+					isInteractive ? 'cursor-pointer' : ''
+				}`}
 			>
 				{h1Text && (
-					<div className="absolute top-[6%] left-[7%] z-10 text-white uppercase font-bold tracking-wide text-[clamp(0.85rem,2.2vw,1.1rem)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)] pointer-events-none">
+					<div className="absolute top-[6%] left-[7%] z-10 text-white uppercase font-bold tracking-wide text-[clamp(0.75rem,2.6vw,1.05rem)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)] pointer-events-none">
 						{h1Text}
 					</div>
 				)}
@@ -91,7 +69,7 @@ const CardItem = memo(function CardItem({ item, gridSize, onNavigate, onDownload
 					src={displayImg}
 					alt={alt || h1Text || 'Card Image'}
 					decoding="async"
-					className="w-full h-auto block object-contain select-none"
+					className="w-full h-auto block select-none"
 				/>
 
 				{imgBtnDownload && canDownload && (
@@ -102,18 +80,18 @@ const CardItem = memo(function CardItem({ item, gridSize, onNavigate, onDownload
 							e.stopPropagation();
 							onDownload(pathDownload, pathDownloadCustom);
 						}}
-						className="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[92%] bg-transparent border-0 p-0 cursor-pointer transition-transform duration-200 hover:scale-[1.03] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-sky-400 focus-visible:outline-offset-2 rounded-md"
+						className="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[92%] z-10 bg-transparent border-0 p-0 cursor-pointer transition-transform duration-200 hover:scale-[1.03] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-sky-400 focus-visible:outline-offset-2 rounded-md"
 					>
 						<img
 							src={imgBtnDownload}
 							alt=""
 							aria-hidden="true"
 							decoding="async"
-							className="w-full h-auto block object-contain select-none"
+							className="w-full h-auto block select-none"
 						/>
 					</button>
 				)}
-			</StyledCard>
+			</div>
 		</Grid>
 	);
 });
