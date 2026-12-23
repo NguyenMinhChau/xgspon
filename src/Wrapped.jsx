@@ -1,8 +1,45 @@
 import Container from '@mui/material/Container';
 import CssBaseline from '@mui/material/CssBaseline';
+import { useEffect } from 'react';
 import AppTheme from './theme/AppTheme';
 
-export default function Wrapped({ children, backgroundImage, styleDiv, ...props }) {
+export default function Wrapped({
+	children,
+	backgroundImage,
+	scrollKey,
+	styleDiv,
+	...props
+}) {
+	useEffect(() => {
+		if (!scrollKey) {
+			window.scrollTo({ top: 0, behavior: 'instant' });
+			return undefined;
+		}
+
+		const storageKey = `scroll:${scrollKey}`;
+		const savedY = Number(sessionStorage.getItem(storageKey) || 0);
+		if (savedY > 0) {
+			requestAnimationFrame(() => {
+				window.scrollTo({ top: savedY, behavior: 'instant' });
+			});
+		}
+
+		let rafId = 0;
+		const handleScroll = () => {
+			if (rafId) return;
+			rafId = requestAnimationFrame(() => {
+				sessionStorage.setItem(storageKey, String(window.scrollY));
+				rafId = 0;
+			});
+		};
+
+		window.addEventListener('scroll', handleScroll, { passive: true });
+		return () => {
+			window.removeEventListener('scroll', handleScroll);
+			if (rafId) cancelAnimationFrame(rafId);
+		};
+	}, [scrollKey]);
+
 	return (
 		<AppTheme {...props}>
 			<div

@@ -34,7 +34,7 @@ const HOME_GRID_SIZE = { xs: 12, sm: 4 };
 
 export default function Home() {
 	return (
-		<Wrapped backgroundImage={bgHome}>
+		<Wrapped backgroundImage={bgHome} scrollKey="/">
 			<div className="py-2 flex flex-col">
 				<div className="w-[min(480px,90vw)] h-auto mb-6 sm:mb-8">
 					<img
