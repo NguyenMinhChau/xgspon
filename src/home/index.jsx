@@ -1,11 +1,11 @@
-import bgHome from '../assets/images/bg_home.png';
+import bgHome from '../assets/images/bg_home.webp';
 import cardFilms4k from '../assets/images/card_films.png';
 import cardFilms4kHover from '../assets/images/card_films_hover.png';
 import cardGames from '../assets/images/card_game.png';
 import cardGamesHover from '../assets/images/card_game_hover.png';
 import cardSystem from '../assets/images/card_system.png';
 import cardSystemHover from '../assets/images/card_system_hover.png';
-import h1Home from '../assets/images/h1_home.png';
+import h1Home from '../assets/images/h1_home.webp';
 import RenderList from '../components/RenderList';
 import Wrapped from '../Wrapped';
 

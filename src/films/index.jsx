@@ -1,7 +1,7 @@
 import { Grid } from '@mui/material';
 import film6dot46gb from '../assets/images/films_item6.46GB.png';
 import bgHome from '../assets/images/bg_home.jpg';
-import filmsInfoBg from '../assets/images/films_4k_info.png';
+import filmsInfoBg from '../assets/images/films_4k_info.webp';
 import btnDownload from '../assets/images/films_download.png';
 import film6dot63gb from '../assets/images/films_item6.63GB.png';
 import film6dot83gb from '../assets/images/films_item6.83GB.png';
@@ -9,7 +9,7 @@ import film6dot85gb from '../assets/images/films_item6.85GB.png';
 import film6dot94gb from '../assets/images/films_item6.94GB.png';
 import film7dot1gb from '../assets/images/films_item7.1GB.png';
 import film7dot23gb from '../assets/images/films_item7.23GB.png';
-import h1Films from '../assets/images/h1_films.png';
+import h1Films from '../assets/images/h1_films.webp';
 import BackButton from '../components/BackButton';
 import RenderList from '../components/RenderList';
 import Wrapped from '../Wrapped';

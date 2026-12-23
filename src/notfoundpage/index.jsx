@@ -1,6 +1,6 @@
 import Typography from '@mui/material/Typography';
 import bgHome from '../assets/images/bg_home.jpg';
-import page404 from '../assets/images/page_404.png';
+import page404 from '../assets/images/page_404.webp';
 import BackButton from '../components/BackButton';
 import Wrapped from '../Wrapped';
 

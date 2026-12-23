@@ -1,5 +1,5 @@
 import bgHome from '../assets/images/bg_home.jpg';
-import h1Systems from '../assets/images/h1_system.png';
+import h1Systems from '../assets/images/h1_system.webp';
 import ubuntuSystem from '../assets/images/system_1.png';
 import win11System from '../assets/images/system_2.png';
 import btnDownload from '../assets/images/system_download.png';
